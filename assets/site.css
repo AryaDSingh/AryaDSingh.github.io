@@ -58,6 +58,7 @@ p { margin: 0 0 1em; }
   padding-bottom: 3rem; margin-bottom: 3rem; border-bottom: 1px solid var(--line);
 }
 .project:last-of-type { border-bottom: 0; }
+.project.text-only > div { grid-column: 2; }
 .project .shot { display: block; background: #f1efea; }
 .project .shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .project h2 { font-size: 1.6rem; margin-bottom: 0.35rem; }
@@ -140,6 +141,7 @@ figcaption { font: 0.85rem/1.5 var(--sans); color: var(--soft); margin-top: 0.6r
   .intro { padding: 2.25rem 0 2rem; }
   .intro h1 { font-size: 1.6rem; }
   .project, .system { grid-template-columns: 1fr; gap: 1.25rem; }
+  .project.text-only > div { grid-column: 1; }
   .system.flip > figure { order: 0; }
   .more li { grid-template-columns: 1fr; gap: 0.2rem; }
   .page-head h1 { font-size: 1.9rem; }
