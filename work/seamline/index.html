@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seamline: research for an AI continuity checker. Arya Singh</title>
+<meta name="description" content="A research-led venture concept: user research with game writers, a test of three AI designs for catching lore contradictions, market sizing and a business model.">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="name" href="/">Arya Singh</a>
+  <nav>
+    <a href="/#work">Work</a>
+    <a href="/#about">About</a>
+    <a href="mailto:arya_singh@outlook.com">Email</a>
+  </nav>
+</header>
+
+<main>
+<div class="page-head">
+  <a class="back" href="/#research">&larr; All work</a>
+  <h1>Seamline</h1>
+  <p class="lede">A venture concept for an AI tool that checks new game writing against a studio's established lore and flags contradictions before players find them. The course asked for a real problem that AI could help with. I spent most of the term finding out how real it was.</p>
+</div>
+
+<dl class="facts">
+  <div><dt>My role</dt><dd>Solo: research, testing, business case, pitch</dd></div>
+  <div><dt>Methods</dt><dd>Desk research, survey, interviews, model testing, market sizing</dd></div>
+  <div><dt>When</dt><dd>Oct to Dec 2026, Centre for Digital Media</dd></div>
+  <div><dt>Outcome</dt><dd>Recommended validating with a beta before building</dd></div>
+</dl>
+
+<figure class="hero">
+  <img src="/assets/work/seamline.jpg" alt="Pitch slide: the Fallout TV series dated the fall of Shady Sands to 2277, with headlines and fan posts about the contradiction with Fallout: New Vegas" width="1280" height="720">
+  <figcaption>The pitch opened with a real case: the Fallout show put the fall of Shady Sands in 2277, four years before New Vegas shows it standing.</figcaption>
+</figure>
+
+<section class="prose">
+  <h2>The starting hypothesis</h2>
+  <p>Big story games carry hundreds of thousands of words, written by many people over years. Keeping it consistent depends on memory and on wikis that go out of date. My proposal assumed that continuity errors are frequent, are caught late, are caused by poor tools, and that writers at small and mid-size studios would welcome AI help with checking. The tool would never write dialogue. It would only check, cite its source, and let the writer decide.</p>
+</section>
+
+<section class="prose">
+  <h2>What the user research found</h2>
+  <p>I surveyed 16 game writers through three Reddit communities and interviewed three: an indie narrative lead, a senior narrative designer on a 14-person narrative team, and a narrative lead on a live game at a studio of over 1,000. I held the product idea back until late in each interview.</p>
+  <p>Several of my assumptions didn't hold. Most survey respondents worked solo or in teams of two to five. For them continuity errors were rare and took minutes to fix, and the most common answer to every "how much of a problem is this" question was 1 out of 5. Comfort with AI was low: 9 of 16 would not upload unreleased story to a cloud tool at all.</p>
+  <p>The interviews told a different story at scale. Two writers at large studios estimated three to five hours a week spent checking references. Both described errors that got through and took several people a day or more to fix, after lines were already recorded. The real problem wasn't remembering facts. It was finding every existing scene that depends on a fact when that fact changes, because search misses lines that imply something without naming it. I rewrote the problem statement around that, and marked it as a supported hypothesis rather than a measured result.</p>
+</section>
+
+<section class="system">
+  <div>
+    <h2>Testing the technology</h2>
+    <p>I tested one model, Claude at the Haiku tier, in three designs: the whole lore bible in one prompt, retrieval of the five most relevant documents, and an agentic loop where the model searches and reads for itself. I wrote synthetic lore at three sizes with planted contradictions, then tested on real writing: six Sherlock Holmes books, with contradictions that Holmes scholars have documented.</p>
+    <p>On large lore, retrieval fell to 68% while the agentic design held 83%. Long context scored 93% but sent about 160 times more text per check. On the Holmes books accuracy dropped: the agentic design caught 7 of 12 contradictions and retrieval 4, with no false alarms on the clean excerpts.</p>
+    <p>The most useful finding was about the lore, not the model. Many misses came from canon that never stated its rules, like whether a character can belong to two factions. When I added four explicit rules, the agentic design got 21 of 21 medium-lore cases right. Because I wrote those rules after seeing the failures, I reported that as supporting evidence, not proof. In a small timed test, reviewing a flag took 0.6 minutes against 1.5 minutes checking by hand.</p>
+  </div>
+  <figure>
+    <img src="/assets/work/seamline-accuracy.png" alt="Bar chart: share of correct verdicts by design and lore size; on large lore, long context 93%, RAG 68%, agentic 83%" loading="lazy">
+    <figcaption>As the lore grew, retrieval fell behind.</figcaption>
+  </figure>
+</section>
+
+<section class="system flip">
+  <div>
+    <h2>Market and business model</h2>
+    <p>I estimated the Canadian market from the bottom up. A check of Steam tags showed 42% of B.C. studios with Steam releases make story-driven games. Applied to Statistics Canada's studio counts, that gives about 150 story-driven studios with five or more staff, worth about $500K a year at placeholder prices. No competitor I found offers automated checking for studio teams; the closest serves tabletop game masters.</p>
+    <p>A per-seat model with a free tier projects $67K revenue in year three against $178K in costs, so the venture would need grant funding and customers outside Canada. The research changed seven of the nine sections of my business model canvas.</p>
+    <p>I set go or no-go thresholds before judging the results. The prototype met the time-saving and false-alarm targets but not accuracy: 58% of real contradictions flagged against a 70% target. So my recommendation was a B.C. beta to test accuracy and willingness to pay, not a full build.</p>
+  </div>
+  <figure>
+    <img src="/assets/work/seamline-canvas.png" alt="Business model canvas after research, with the changed sections highlighted and numbered" loading="lazy">
+    <figcaption>The canvas after research. Highlighted boxes changed.</figcaption>
+  </figure>
+</section>
+
+<section class="system">
+  <div>
+    <h2>The pitch</h2>
+    <p>The pitch had to fit in an elevator. It opens on the Fallout example because everyone in a games audience already knows it, then names the problem, shows a flag in the writer's tool, and ends on the line the research earned: Seamline doesn't write your story, it protects it. That framing came straight from the user research, where writers were clear they would never accept AI writing their dialogue.</p>
+  </div>
+  <figure>
+    <img src="/assets/work/seamline-flag.jpg" alt="Pitch slide: Spell check for your story, with a mock flag offering Fix it or Make it canon" loading="lazy">
+    <figcaption>The writer decides: fix it, or make it canon.</figcaption>
+  </figure>
+</section>
+
+<section class="docs">
+  <h2>Documents</h2>
+  <ul>
+    <li><a href="/files/seamline/seamline-venture-proposal.pdf">Venture proposal</a> <span>PDF, 3 pages</span></li>
+    <li><a href="/files/seamline/seamline-user-research.pdf">User research report</a> <span>PDF, 21 pages</span></li>
+    <li><a href="/files/seamline/seamline-technology-assessment.pdf">Technology assessment</a> <span>PDF, 21 pages</span></li>
+    <li><a href="/files/seamline/seamline-market-research.pdf">Market research report</a> <span>PDF, 26 pages</span></li>
+    <li><a href="/files/seamline/seamline-business-model-canvas.pdf">Business model canvas</a> <span>PDF, 4 pages</span></li>
+    <li><a href="/files/seamline/seamline-pitch.pdf">Pitch slides</a> <span>PDF, 15 pages</span></li>
+  </ul>
+</section>
+</main>
+
+<footer class="foot">
+  <span>Arya Singh, 2026</span>
+  <a href="mailto:arya_singh@outlook.com">arya_singh@outlook.com</a>
+  <a href="https://github.com/AryaDSingh">GitHub</a>
+  <a href="https://www.linkedin.com/in/arya-singh-296b081bb/">LinkedIn</a>
+</footer>
+
+</div>
+</body>
+</html>

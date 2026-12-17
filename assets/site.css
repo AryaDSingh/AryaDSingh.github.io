@@ -83,6 +83,11 @@ p { margin: 0 0 1em; }
 
 /* About and footer */
 .about { max-width: var(--measure); margin-bottom: 3.5rem; }
+.edu { margin: 0; font-size: 1.05rem; }
+.edu div { padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.edu dt { font-weight: 600; }
+.edu dd { margin: 0.15rem 0 0; color: var(--soft); }
+
 .foot {
   font: 0.9rem var(--sans); color: var(--soft);
   border-top: 1px solid var(--line); padding: 1.5rem 0 3rem;
