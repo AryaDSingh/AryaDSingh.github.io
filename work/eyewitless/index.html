@@ -23,7 +23,7 @@
 <div class="page-head">
   <a class="back" href="/#work">&larr; All work</a>
   <h1>Eyewitless</h1>
-  <p class="lede">Everyone saw something. Nobody saw it right. A comedy detective game where you photograph the town and catch the witnesses in their mistakes.</p>
+  <p class="lede">A comedy detective game where you photograph the town and catch the witnesses in their mistakes.</p>
 </div>
 
 <dl class="facts">
@@ -38,21 +38,18 @@
   <video controls preload="none" playsinline poster="/assets/video/eyewitless-trailer.jpg" width="1280" height="720">
     <source src="/assets/video/eyewitless-trailer.mp4" type="video/mp4">
   </video>
-  <figcaption>The trailer, 77 seconds.</figcaption>
 </figure>
 
 <section class="prose">
   <h2>The idea</h2>
   <p>Most detective games give you a reliable world and ask you to find the truth in it. Muddleford is full of people who are sure of things that aren't true. The drunk at the bar thinks the ducks are undercover agents. The dog walker only kept half of the photo. So the player's real tool is comparison: hold up what you were told next to what you can see, and notice where they disagree.</p>
-  <p>That made the camera, the notebook and the case structure the three systems everything else hangs off. I wrote all of the game's code, and these three are the parts written up below.</p>
+  <p>That made the camera, the notebook and the case structure the three systems everything else hangs off. I wrote all of the game's code; these three are the ones I'll go into here.</p>
 </section>
 
 <section class="system">
   <div>
     <h2>The camera</h2>
-    <h3>Why</h3>
     <p>If photos are evidence, taking one has to feel like a choice. The camera opens a full-screen viewfinder over the scene. You can zoom from 1x to 7x and pan, and a reticle follows your aim so you can see what the shot is going to be about.</p>
-    <h3>How</h3>
     <p>A photo stores the whole view, but also records who is in it, with the subject under the reticle listed first. That list is what townspeople react to when you show them a photo, so a picture of the right pigeon from the wrong angle still counts. The notebook holds nine photos. Anything else goes to a photo box on the office case board, where photos can be pinned to a case with red string.</p>
     <p class="code"><a href="https://github.com/AryaDSingh/Eyewitless/blob/main/scripts/camera_screen.gd">camera_screen.gd</a> · <a href="https://github.com/AryaDSingh/Eyewitless/blob/main/scripts/case_board.gd">case_board.gd</a></p>
   </div>
@@ -65,11 +62,8 @@
 <section class="system flip">
   <div>
     <h2>Clues you can hold up</h2>
-    <h3>Why</h3>
     <p>In the first case you have Felix's photo of the pigeon that ruined Arya's scarf, and a plaza full of pigeons. We wanted the solve to come from looking, not from a button that says "accuse".</p>
-    <h3>How</h3>
     <p>Every clue in the notebook opens big, and "Hold it up" keeps it on screen while you walk around. The notebook also keeps a page for every resident, with everything they have told you, so contradictions are there to find.</p>
-    <h3>What the playtest showed</h3>
     <p>We logged every click from 26 players. All 26 solved the case, with a median time of 5 minutes 39 seconds. But only 7 of them actually held Felix's photo up in the plaza. Most clicked through 8 to 10 pigeons in a few seconds until they hit the right one. And 24 of 26 held up the wrong photo first, in the office, where there was nothing to compare it with. The button was inviting it on every clue. Those numbers set the next round of changes we planned: offer "Hold it up" only where it is useful, and make a wrong accusation cost something.</p>
   </div>
   <figure>
@@ -81,9 +75,7 @@
 <section class="system">
   <div>
     <h2>Branching cases</h2>
-    <h3>Why</h3>
     <p>The first two cases are linear so they can teach the tools. In the full design the town then opens up, and we wanted players to choose cases in any order and still feel the town react to how they solved them.</p>
-    <h3>How</h3>
     <p>Each case has a main solve, a wacky solve and a wrong answer. All three end the case, and each one changes the town in its own way: who lives where, who is angry with you, what people say. On the easier cases, every clue you need has two ways in, so missing one doesn't block you. A clue you can only find at night waits for the next night.</p>
     <p>The writing lives in plain text story files that the writers edited directly. A validator checks them every time the game starts, and an automated test plays the whole of Case 1 before anything is merged.</p>
     <p class="code"><a href="https://github.com/AryaDSingh/Eyewitless/blob/main/docs/STORY_FORMAT.md">The story format</a> · <a href="https://github.com/AryaDSingh/Eyewitless/blob/main/scripts/story.gd">story.gd</a> · <a href="https://github.com/AryaDSingh/Eyewitless/blob/main/tests/playthrough_test.gd">playthrough_test.gd</a></p>
