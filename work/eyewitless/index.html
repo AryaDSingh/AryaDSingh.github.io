@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eyewitless, Arya Singh</title>
+<meta name="description" content="Eyewitless: a comedy detective game in Godot. The camera, clue and branching case systems, and what playtests changed.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eyewitless, Arya Singh">
+<meta property="og:description" content="Eyewitless: a comedy detective game in Godot. The camera, clue and branching case systems, and what playtests changed.">
+<meta property="og:url" content="https://aryadsingh.github.io/work/eyewitless/">
+<meta property="og:image" content="https://aryadsingh.github.io/assets/video/eyewitless-trailer.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="name" href="/">Arya Singh</a>
+  <nav>
+    <a href="/#work">Work</a>
+    <a href="/#about">About</a>
+    <a href="mailto:arya_singh@outlook.com">Email</a>
+  </nav>
+</header>
+
+<main>
+<div class="page-head">
+  <a class="back" href="/#work">&larr; All work</a>
+  <h1>Eyewitless</h1>
+  <p class="lede">A comedy detective game where you photograph the town and catch the witnesses in their mistakes.</p>
+</div>
+
+<dl class="facts">
+  <div><dt>My role</dt><dd>Lead developer, and the voice of Jason the pigeon</dd></div>
+  <div><dt>Team</dt><dd>5 people, Team Solenodon</dd></div>
+  <div><dt>Engine</dt><dd>Godot 4, GDScript, web build</dd></div>
+  <div><dt>When</dt><dd>Oct to Dec 2026, DMED503 at the Centre for Digital Media</dd></div>
+  <div><dt>Links</dt><dd><a href="https://ciyaz.itch.io/eyewitless">Play in browser</a><br><a href="https://github.com/AryaDSingh/Eyewitless">Source</a></dd></div>
+</dl>
+
+<figure class="hero">
+  <video controls preload="none" playsinline poster="/assets/video/eyewitless-trailer.jpg" width="1280" height="720">
+    <source src="/assets/video/eyewitless-trailer.mp4" type="video/mp4">
+  </video>
+</figure>
+
+<section class="prose">
+  <h2>The idea</h2>
+  <p>Most detective games give you a reliable world and ask you to find the truth in it. Muddleford is full of people who are sure of things that aren't true. The drunk at the bar thinks the ducks are undercover agents. The dog walker only kept half of the photo. So the player's real tool is comparison: hold up what you were told next to what you can see, and notice where they disagree.</p>
+  <p>That made the camera, the notebook and the case structure the three systems everything else hangs off. I wrote all of the game's code; these three are the ones I'll go into here.</p>
+</section>
+
+<section class="system">
+  <div>
+    <h2>The camera</h2>
+    <p>If photos are evidence, taking one has to feel like a choice. The camera opens a full-screen viewfinder over the scene. You can zoom from 1x to 7x and pan, and a reticle follows your aim so you can see what the shot is going to be about.</p>
+    <p>A photo stores the whole view, but also records who is in it, with the subject under the reticle listed first. That list is what townspeople react to when you show them a photo, so a picture of the right pigeon from the wrong angle still counts. The notebook holds nine photos. Anything else goes to a photo box on the office case board, where photos can be pinned to a case with red string.</p>
+    <p class="code"><a href="https://github.com/AryaDSingh/Eyewitless/blob/main/scripts/camera_screen.gd">camera_screen.gd</a> · <a href="https://github.com/AryaDSingh/Eyewitless/blob/main/scripts/case_board.gd">case_board.gd</a></p>
+  </div>
+  <figure>
+    <img src="/assets/work/ew-viewfinder.jpg" alt="The camera viewfinder over the flower shop, with the zoom ruler and reticle" loading="lazy" width="1600" height="900">
+    <figcaption>The viewfinder over Arya's flower shop. UI art by Ruby, characters by Samantha.</figcaption>
+  </figure>
+</section>
+
+<section class="system flip">
+  <div>
+    <h2>Clues you can hold up</h2>
+    <p>In the first case you have Felix's photo of the pigeon that ruined Arya's scarf, and a plaza full of pigeons. We wanted the solve to come from looking, not from a button that says "accuse".</p>
+    <p>Every clue in the notebook opens big, and "Hold it up" keeps it on screen while you walk around. The notebook also keeps a page for every resident, with everything they have told you, so contradictions are there to find.</p>
+    <p>Before testing, we wrote a target for every feature: 80% of players take their first photo within a minute of getting the camera, fewer than 20% run out of film in a day, and about one faint per player at night with nobody fainting three times. Each target named how we would measure it: a logged event, what we watched people do, a question in the post-play interview, or a survey rating. The game logged every click and timing, and I processed the data from all 26 players. All 26 solved the case, with a median time of 5 minutes 39 seconds. But only 7 of them actually held Felix's photo up in the plaza. Most clicked through 8 to 10 pigeons in a few seconds until they hit the right one. And 24 of 26 held up the wrong photo first, in the office, where there was nothing to compare it with. The button was inviting it on every clue. Those numbers set the next round of changes we planned: offer "Hold it up" only where it is useful, and make a wrong accusation cost something.</p>
+  </div>
+  <figure>
+    <img src="/assets/work/eyewitless.jpg" alt="Holding Felix's photo of the pigeon up in the plaza, surrounded by pigeons" loading="lazy" width="1600" height="900">
+    <figcaption>Holding Felix's photo up in the plaza.</figcaption>
+  </figure>
+</section>
+
+<section class="system">
+  <div>
+    <h2>Branching cases</h2>
+    <p>The first two cases are linear so they can teach the tools. In the full design the town then opens up, and we wanted players to choose cases in any order and still feel the town react to how they solved them.</p>
+    <p>Each case has a main solve, a wacky solve and a wrong answer. All three end the case, and each one changes the town in its own way: who lives where, who is angry with you, what people say. On the easier cases, every clue you need has two ways in, so missing one doesn't block you. A clue you can only find at night waits for the next night.</p>
+    <p>The writing lives in plain text story files that the writers edited directly. A validator checks them every time the game starts, and an automated test plays the whole of Case 1 before anything is merged.</p>
+    <p class="code"><a href="https://github.com/AryaDSingh/Eyewitless/blob/main/docs/STORY_FORMAT.md">The story format</a> · <a href="https://github.com/AryaDSingh/Eyewitless/blob/main/scripts/story.gd">story.gd</a> · <a href="https://github.com/AryaDSingh/Eyewitless/blob/main/tests/playthrough_test.gd">playthrough_test.gd</a></p>
+  </div>
+  <figure>
+    <img src="/assets/work/ew-branching.png" alt="Diagram: a case has a main solve, a wacky solve and a wrong answer; each changes the town and may open a new case" loading="lazy">
+    <figcaption>How a case branches. From the design document.</figcaption>
+  </figure>
+</section>
+
+<div class="gallery">
+  <figure><img src="/assets/work/ew-map.jpg" alt="The map of Muddleford" loading="lazy"><figcaption>The map of Muddleford.</figcaption></figure>
+  <figure><img src="/assets/work/ew-night.jpg" alt="The Detective's office at night" loading="lazy"><figcaption>Night falls; some clues only show up after dark.</figcaption></figure>
+</div>
+
+<section class="docs">
+  <h2>Documents</h2>
+  <ul>
+    <li><a href="/files/eyewitless/eyewitless-tdd.pdf">Technical design document</a> <span>PDF, 19 pages</span></li>
+    <li><a href="/files/eyewitless/eyewitless-cdd.pdf">Game design document</a> <span>PDF, 52 pages</span></li>
+    <li><a href="/files/eyewitless/eyewitless-art-style-guide.pdf">Art style guide</a> <span>PDF, 19 pages</span></li>
+    <li><a href="/files/eyewitless/eyewitless-decision-changelog.pdf">Decision changelog</a> <span>PDF, 8 pages</span></li>
+    <li><a href="/files/eyewitless/eyewitless-testing.pdf">Testing targets</a> <span>PDF, 3 pages</span></li>
+  </ul>
+</section>
+
+<p class="team">Team Solenodon: Samantha Wang (character art), Ruby Kim (UI art), Marcela A. Robledo, Alex Morales D. and Arya Singh.</p>
+</main>
+
+<footer class="foot">
+  <span>Arya Singh, 2026</span>
+  <a href="mailto:arya_singh@outlook.com">arya_singh@outlook.com</a>
+  <a href="https://github.com/AryaDSingh">GitHub</a>
+  <a href="https://www.linkedin.com/in/arya-singh-296b081bb/">LinkedIn</a>
+</footer>
+
+</div>
+</body>
+</html>
