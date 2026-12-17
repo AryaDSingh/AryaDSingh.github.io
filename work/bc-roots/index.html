@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BC Roots driving practice, Arya Singh</title>
+<meta name="description" content="BC Roots: road test practice for newcomers to British Columbia, in Unity for any phone browser. Why it works the way it does.">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="name" href="/">Arya Singh</a>
+  <nav>
+    <a href="/#work">Work</a>
+    <a href="/#about">About</a>
+    <a href="mailto:arya_singh@outlook.com">Email</a>
+  </nav>
+</header>
+
+<main>
+<div class="page-head">
+  <a class="back" href="/#work">&larr; All work</a>
+  <h1>BC Roots: driving practice</h1>
+  <p class="lede">Road test practice for people who have just moved to British Columbia. Free guides explain the rules. This lets you practise them.</p>
+</div>
+
+<dl class="facts">
+  <div><dt>My role</dt><dd>Lead developer</dd></div>
+  <div><dt>Team</dt><dd>6 people, Team Root 7</dd></div>
+  <div><dt>Engine</dt><dd>Unity 6, C#, WebGL build for phone browsers</dd></div>
+  <div><dt>When</dt><dd>Sep to Dec 2026, Centre for Digital Media</dd></div>
+  <div><dt>Links</dt><dd><a href="https://ciyaz.itch.io/team7-driving-sim">Play in browser</a><br><a href="https://github.com/simonf-hub/DrivingSimulation_VR/tree/unity-port">Source</a></dd></div>
+</dl>
+
+<figure class="hero">
+  <img src="/assets/work/bc-roots.jpg" alt="The eight scenarios: stop sign, hidden crossing, school zone, playground, expressway, flashing red, ambulance and school bus" width="1600" height="900">
+  <figcaption>The eight scenarios, as they appear on the picker. Illustrations by Kazama Chen.</figcaption>
+</figure>
+
+<section class="prose">
+  <h2>Why this, and why like this</h2>
+  <p>We started with a broad question: what makes the first months in B.C. hard? In our survey of 24 people, 37.5% said they didn't know where to start, and official pages scored 5.3 out of 7 for mental effort. One settlement worker told us, "We don't need another directory with 100 links." The driver's licence came out on top of our decision matrix as the problem whose solution would help the most newcomers.</p>
+  <p>Our first plan was a guided checklist. In November we pivoted from explaining to practising, because the written guides already exist and nobody was letting people rehearse the road test itself. Four needs shaped every decision after that:</p>
+  <ul>
+    <li><strong>A clear start.</strong> One route, one scenario at a time.</li>
+    <li><strong>Trust.</strong> Every rule links back to the official ICBC source.</li>
+    <li><strong>Privacy.</strong> No accounts and no uploads.</li>
+    <li><strong>Any phone.</strong> Many newcomers don't own a VR headset, so it runs in a phone browser.</li>
+  </ul>
+</section>
+
+<section class="system">
+  <div>
+    <h2>The phone as a window</h2>
+    <h3>Why</h3>
+    <p>The road test is mostly about looking: checking mirrors, scanning crossings, spotting the child behind the parked truck. A headset would make that natural, but our users mostly didn't have one. So the phone becomes the headset. Hold it up and move it, and the view inside the car turns with you, as if you were looking through a window into the driver's seat.</p>
+    <h3>How</h3>
+    <p>The web build reads the phone's orientation through a small JavaScript plugin and turns it into head movement. The scenario picker stays upright, and driving asks you to turn the phone sideways. The rear-view and side mirrors are real cameras rendering into the car, so they work the same in every mode. On phones the mirror cameras take turns, one per frame, to keep the frame rate up.</p>
+    <p class="code"><a href="https://github.com/simonf-hub/DrivingSimulation_VR/blob/unity-port/Assets/DrivingPractice/MobileDrivingControls.cs">MobileDrivingControls.cs</a> · <a href="https://github.com/simonf-hub/DrivingSimulation_VR/blob/unity-port/Assets/DrivingPractice/DrivingPractice.SideMirrors.cs">DrivingPractice.SideMirrors.cs</a></p>
+  </div>
+  <figure>
+    <img src="/assets/work/bc-ab-ratings.png" alt="Chart: turning the device was rated more engaging than swiping, 3.8 against 3.3 out of 5" loading="lazy">
+    <figcaption>From our third user test, 14 people who tried both versions.</figcaption>
+  </figure>
+</section>
+
+<section class="system flip">
+  <div>
+    <h2>One build, every device</h2>
+    <h3>Why</h3>
+    <p>"Runs in any browser" only counts if it runs well in all of them. People tried it on laptops, on phones held sideways and on phones held upright, and we couldn't ask any of them to install anything.</p>
+    <h3>How</h3>
+    <p>There are two ways to look around on a phone: move the phone, or swipe. We tested both with 14 people. 57% chose moving the phone as the better way to spot hazards, and they rated it more engaging, so it became the default. Swiping stays one tap away, and the choice is remembered. On a PC the mouse drags the view. Browsers fake a mouse click after every tap, so the input code ignores those to stop a pedal tap counting twice.</p>
+  </div>
+  <figure>
+    <img src="/assets/work/bc-features.png" alt="Chart: which features helped participants most" loading="lazy">
+    <figcaption>What participants said helped most. Looking around came first, tied with road signs.</figcaption>
+  </figure>
+</section>
+
+<section class="system">
+  <div>
+    <h2>The beaver in the passenger seat</h2>
+    <h3>Why</h3>
+    <p>A practice drive needs someone to tell you what you did wrong, at the moment you did it. A friendly animal gets away with correcting you in a way a text box doesn't.</p>
+    <h3>How</h3>
+    <p>The beaver nods when it speaks and shakes its head when you fail. It has three coaching styles that we built so the client could compare them: Pause freezes the drive and explains, Live keeps driving and talks in a speech bubble, and Voice stays quiet on screen and lists everything it said on the results card. In the final driving test it stops coaching and only tells you when you fail.</p>
+    <h3>What testing showed</h3>
+    <p>Only 5 of 14 people picked the beaver's guidance as one of the things that helped most. The styles let the coaching be there for people who want it without getting in the way of people who don't.</p>
+    <p class="code"><a href="https://github.com/simonf-hub/DrivingSimulation_VR/blob/unity-port/Assets/DrivingPractice/BeaverCoach.cs">BeaverCoach.cs</a></p>
+  </div>
+  <figure>
+    <img src="/assets/work/bc-beaver.jpg" alt="The 3D beaver coach in a red cap" loading="lazy">
+    <figcaption>The beaver. Model by Kazama Chen.</figcaption>
+  </figure>
+</section>
+
+<section class="docs">
+  <h2>Documents</h2>
+  <ul>
+    <li><a href="/files/bc-roots/bc-roots-tdd.pdf">Technical design document</a> <span>PDF, 14 pages</span></li>
+    <li><a href="/files/bc-roots/bc-roots-design-doc.pdf">Design document</a> <span>PDF, 8 pages</span></li>
+    <li><a href="/files/bc-roots/bc-roots-user-test-3.pdf">User test 3: swipe against moving the phone</a> <span>PDF, 4 pages</span></li>
+  </ul>
+</section>
+
+<p class="team">Team Root 7: Samantha Chick, Arya Singh, Xiangrong (Kazama) Chen, Dongli (Lisa) Li, Hoo Ting Tang and Siheng (Simon) Fang.</p>
+</main>
+
+<footer class="foot">
+  <span>Arya Singh, 2026</span>
+  <a href="mailto:arya_singh@outlook.com">arya_singh@outlook.com</a>
+  <a href="https://github.com/AryaDSingh">GitHub</a>
+  <a href="https://www.linkedin.com/in/arya-singh-296b081bb/">LinkedIn</a>
+</footer>
+
+</div>
+</body>
+</html>

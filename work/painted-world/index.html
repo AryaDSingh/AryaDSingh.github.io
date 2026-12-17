@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A painted world, generated. Arya Singh</title>
+<meta name="description" content="An endless procedural world in Godot: terrain, climate, villages, castles and kingdoms generated from position alone, drawn with a painted look.">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="name" href="/">Arya Singh</a>
+  <nav>
+    <a href="/#work">Work</a>
+    <a href="/#about">About</a>
+    <a href="mailto:arya_singh@outlook.com">Email</a>
+  </nav>
+</header>
+
+<main>
+<div class="page-head">
+  <a class="back" href="/#work">&larr; All work</a>
+  <h1>A painted world, generated</h1>
+  <p class="lede">An endless world for a game I'm building on my own: a war caravan that travels by day and circles its wagons against a horde at night. The gameplay is on hold for now. This page is about the world.</p>
+</div>
+
+<dl class="facts">
+  <div><dt>My role</dt><dd>Everything: design, code, shaders</dd></div>
+  <div><dt>Engine</dt><dd>Godot 4.7, GDScript and Godot shaders</dd></div>
+  <div><dt>Size</dt><dd>About 10,000 lines</dd></div>
+  <div><dt>When</dt><dd>Started Dec 2026, in progress</dd></div>
+  <div><dt>Source</dt><dd>Private for now</dd></div>
+</dl>
+
+<figure class="hero">
+  <video controls preload="metadata" playsinline poster="/assets/video/painted-world-flyover.jpg" width="1280" height="720">
+    <source src="/assets/video/painted-world-flyover.mp4" type="video/mp4">
+  </video>
+  <figcaption>A 32-second flight over one stretch of the world, captured in engine.</figcaption>
+</figure>
+
+<section class="system">
+  <div>
+    <h2>A world that is a function</h2>
+    <h3>Why</h3>
+    <p>A caravan game needs a world you can keep travelling through, and a roguelike needs every run to be fair to check. So nothing is stored. Every height, river, forest and building comes from a pure function of its position.</p>
+    <h3>How</h3>
+    <p>That one rule pays for a lot. There is no save data. The world is identical every run, so bugs can be found again. And because nothing depends on order, chunks can be built on worker threads without locks getting in the way. The world streams in 64 by 64 metre chunks, a 13 by 13 ring around the camera, with the main thread only uploading finished meshes. Each chunk costs it about 0.8 ms.</p>
+    <p>Height is layered noise: warped base terrain, ridged mountain ranges, volcano cones, and rivers carved along the zero line of a low-frequency noise.</p>
+  </div>
+  <figure>
+    <img src="/assets/work/pw-biomes.jpg" alt="A sheet of terrain samples across biomes: snow, tundra, forest, savanna, volcanoes" loading="lazy">
+    <figcaption>Biomes come from temperature and wetness noise. Neighbouring forests mix at the edges instead of meeting in a line.</figcaption>
+  </figure>
+</section>
+
+<section class="system flip">
+  <div>
+    <h2>Places sited where they would really be</h2>
+    <h3>Why</h3>
+    <p>Procedural towns usually look stamped: the same disc of houses dropped on whatever ground is there. I set one rule for everything placed in the world. Research how the real thing is laid out first, put it where it would actually be built, keep it at real scale, and review it one piece at a time.</p>
+    <h3>How</h3>
+    <p>Villages follow open-field research: strip fields with hedged edges, a church on the village's high dry ground, a green and a pond. Castles take the highest flat spot near a village, with a switchback road up to the gate. Capitals sit on dry level ground, with a bonus for a river, and get walls, gatehouses facing the nearest villages, a market and a cathedral.</p>
+  </div>
+  <figure>
+    <img src="/assets/work/painted-world.jpg" alt="A walled capital with its market, cathedral and field belt" loading="lazy" width="1280" height="720">
+    <figcaption>A capital city, generated with its walls, streets and the farmland around it.</figcaption>
+  </figure>
+</section>
+
+<section class="system">
+  <div>
+    <h2>Kingdoms</h2>
+    <h3>Why</h3>
+    <p>I compared three options: a full political simulation, capitals on a coarse grid with territories around them, or no kingdoms at all. A simulation can't stream, because it needs the whole map before it can answer anything. The grid could, so I chose it.</p>
+    <h3>How</h3>
+    <p>Capitals sit on a 2,400 metre lattice, and borders are warped so they don't look gridded. Each realm gets heraldry by the old rule of metal on colour, and neighbours never share a colour. Borders show up on the land, not as lines: boundary stones painted in both realms' colours where roads cross, watchtowers along the march, and banners on castles and church towers. King's roads join each capital to its castles and to the capitals next door.</p>
+  </div>
+  <figure>
+    <img src="/assets/work/pw-review_castle_wide.jpg" alt="A castle on a hill above a village, with fields and forest" loading="lazy" width="1280" height="720">
+    <figcaption>A castle on the highest flat ground near its village.</figcaption>
+  </figure>
+</section>
+
+<section class="prose">
+  <h2>The painted look</h2>
+  <p>The scene renders at a third of the screen's resolution through a snapped orthographic camera, so pixels never shimmer as it moves. A full-screen pass draws one-pixel outlines at every depth step, then a Kuwahara filter turns the image into brush strokes before it is scaled up.</p>
+</section>
+
+<div class="gallery">
+  <figure><img src="/assets/work/pw-review_falls_40.jpg" alt="A waterfall in a jungle" loading="lazy"><figcaption>Jungle falls.</figcaption></figure>
+  <figure><img src="/assets/work/pw-gpu_37k.jpg" alt="About 37,000 units surrounding a ring of wagons in a forest clearing" loading="lazy"><figcaption>The night test: about 37,000 units simulated in a compute shader, at around 730 frames a second.</figcaption></figure>
+</div>
+</main>
+
+<footer class="foot">
+  <span>Arya Singh, 2026</span>
+  <a href="mailto:arya_singh@outlook.com">arya_singh@outlook.com</a>
+  <a href="https://github.com/AryaDSingh">GitHub</a>
+  <a href="https://www.linkedin.com/in/arya-singh-296b081bb/">LinkedIn</a>
+</footer>
+
+</div>
+</body>
+</html>
