@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barrowlight. Arya Singh</title>
+<meta name="description" content="A turn-based roguelike in C++ with a modular floor generator: a 3 by 3 grid of interchangeable rooms, joined by a spanning tree, with generated rooms held to the same rules as hand-made ones.">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.viewer { background: #171c25; padding: clamp(0.75rem, 3vw, 2rem); }
+.viewer img { margin: auto; max-width: 1000px; width: 100%; }
+.controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; margin-top: 0.6rem; font: 0.85rem/1.5 var(--sans); }
+.controls p { margin: 0; color: var(--soft); flex: 1 1 18rem; }
+.controls b { color: var(--ink); font-weight: 600; margin-right: 0.4rem; }
+.controls button { font: inherit; background: none; border: 1px solid var(--line); padding: 0.3rem 0.8rem; cursor: pointer; color: var(--ink); }
+.controls button:hover { border-color: var(--ink); }
+.key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; list-style: none; padding: 0; margin: 0.6rem 0 0; font: 0.8rem/1.6 var(--sans); color: var(--soft); }
+.key i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin-right: 0.35rem; vertical-align: -1px; }
+.k-start{background:#7ee081}.k-exit{background:#c84a8a}.k-boss{background:#ff5a5a}.k-vault{background:#ffd34d}.k-event{background:#c9a6ff}.k-enc{border:2px solid #ff6b5a;border-radius:50%!important}.k-prop{background:#b98a52}.k-guard{background:#6fb6ff}.k-ledge{background:#ffb35c}.k-hide{border:2px dashed #8a8a80;border-radius:50%!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="name" href="/">Arya Singh</a>
+  <nav>
+    <a href="/#work">Work</a>
+    <a href="/#about">About</a>
+    <a href="mailto:arya_singh@outlook.com">Email</a>
+  </nav>
+</header>
+
+<main>
+<div class="page-head">
+  <a class="back" href="/#work">&larr; All work</a>
+  <h1>Barrowlight</h1>
+  <p class="lede">A turn-based roguelike in my own C++ engine. Fire spreads over oil, cold freezes water and lightning runs through wet tiles, so a player who reads the room can do better on the next run before they get any stronger.</p>
+</div>
+
+<dl class="facts">
+  <div><dt>My role</dt><dd>Solo: design, architecture, playtesting</dd></div>
+  <div><dt>Engine</dt><dd>Own engine, C++17, SFML 3, CMake</dd></div>
+  <div><dt>Platform</dt><dd>Windows build released</dd></div>
+  <div><dt>Links</dt><dd><a href="https://github.com/AryaDSingh/Barrowlight/releases/latest">Windows build</a><br><a href="https://github.com/AryaDSingh/Barrowlight">Source</a></dd></div>
+</dl>
+
+<figure class="hero">
+  <div class="viewer"><img id="floor-image" src="/assets/portfolio/barrowlight-floors/floor-4-seed-4.svg" width="630" height="390" alt="Barrowlight floor 4, Ruined Sanctum, seed 4: a generated map"></div>
+  <div class="controls">
+    <p id="floor-caption" aria-live="polite">Floor 4, Ruined Sanctum, seed 4</p>
+    <button type="button" id="floor-prev" aria-label="Previous floor">&larr;</button>
+    <button type="button" id="floor-next">Next floor &rarr;</button>
+  </div>
+  <ul class="key" aria-label="Map key"><li><i class="k-start"></i>Start</li><li><i class="k-exit"></i>Door down</li><li><i class="k-boss"></i>Boss</li><li><i class="k-vault"></i>Vault</li><li><i class="k-event"></i>Event</li><li><i class="k-enc"></i>Encounter</li><li><i class="k-prop"></i>Furniture</li><li><i class="k-guard"></i>Guard post</li><li><i class="k-ledge"></i>Archer's ledge</li><li><i class="k-hide"></i>Hiding place</li><li><em>Italic</em> names are generated rooms</li></ul>
+</figure>
+
+<section class="prose">
+  <h2>Floors built from modules</h2>
+  <p>I wanted floors that felt designed, with set pieces and rooms that set up a fight, but that never played the same way twice. Fully random caves lose the set pieces, and fully hand-made floors repeat. So every floor is a 3 by 3 grid of cells, and each cell is a module.</p>
+  <p>Every cell has the same footprint, 21 by 13 tiles, and a doorway on each side, so any cell can sit next to any other. A random spanning tree joins the grid, which means the whole floor is always connected. Most of the leftover joins open too, so there is usually more than one route and monsters can come at you from more than one side.</p>
+  <p>To stop floors sharing an outline, up to two cells can be solid rock, making an L, a U or a ring, but never a floor cut in two. Pairs of cells can merge into big rooms like a nave or a rift gallery, and doorways slide along their edges instead of sitting in the middle.</p>
+</section>
+
+<figure class="hero">
+  <div class="viewer"><img id="step-image" src="/assets/portfolio/barrowlight-steps/step-1.svg" width="630" height="390" alt="Generation step 1 of 9"></div>
+  <div class="controls">
+    <p id="step-caption" aria-live="polite"><b>1 / 9</b> A floor starts as a 3 by 3 grid of cells, each 21 by 13 tiles.</p>
+    <button type="button" id="step-prev" aria-label="Previous step">&larr;</button>
+    <button type="button" id="step-play" aria-pressed="false">Play</button>
+    <button type="button" id="step-next">Next step &rarr;</button>
+  </div>
+</figure>
+
+<section class="prose">
+  <h2>Generated rooms follow the hand-made rules</h2>
+  <p>About half the ordinary rooms are generated on the spot: pillared halls, rooms with extra doorways, ruins, or cellular-automaton caverns, built around wherever their doorways landed. The other half come from 28 hand-made rooms, mirrored at random.</p>
+  <p>Both kinds go through the same validator. Every doorway has to open, every tile has to be reachable, the centre has to be clear enough for an encounter, and at least half the cell has to be floor. A generated cell that fails is repaired or rerolled, up to 40 times. Furniture goes in as whole arrangements and is kept only if a flood fill shows it didn't cut anything off.</p>
+  <p>Behind all of that sits a search that would carve the fewest walls needed to join up anything left cut off. Across 1,600 floors I measured, it has never had to. The room farthest from the start gets the boss or the door down.</p>
+  <p class="code"><a href="https://github.com/AryaDSingh/Barrowlight/blob/main/src/world/DungeonGenerator.cpp">DungeonGenerator.cpp</a></p>
+</section>
+
+<section class="prose">
+  <h2>Rooms that bring their own fight</h2>
+  <p>Some cells come with an encounter built for their shape. In the Rift Crossing, guards hold both bridges while archers shoot from the far ledges. A guard never leaves its post, so you either break through or knock it into the rift. In the Gauntlet, ambushers hide in the side rooms and step out behind you, but revealing themselves costs them their turn, so you feel the ambush without it being unfair.</p>
+</section>
+
+<section class="prose">
+  <h2>Checking it</h2>
+  <p>A console test builds hundreds of floors, flood-fills each one and checks how often each event shows up. For tuning I wrote a viewer that draws any floor of a run from its seed, using the game's own parameters. The maps on this page come from it.</p>
+  <p class="code"><a href="/about/barrowlight/floors/">All 46 floors of one run</a> · <a href="https://github.com/AryaDSingh/Barrowlight/blob/main/tools/dungeon_viewer.cpp">dungeon_viewer.cpp</a></p>
+</section>
+
+<section class="system">
+  <div>
+    <h2>The rest of the game</h2>
+    <p>Combat is built so the consequences are visible before you act. Heavy attacks are telegraphed and give you a turn to react, and surfaces combine by rules you can learn and reuse. The same targeting functions draw the preview and resolve the cast, so what you see is what happens.</p>
+    <p>The rules are kept separate from rendering, and the whole run draws from one seeded random stream. When the playtest bot finds a bug, the seed brings it back. The repo has 19 console test programs, two application tests and that bot.</p>
+    <p>I designed the systems and made the calls on architecture and on what stayed or got cut. A lot of the code was written with AI coding assistants under my direction, and I playtested every system by hand. The <a href="https://github.com/AryaDSingh/Barrowlight/blob/main/DESIGN.md">design notes</a> record those decisions.</p>
+  </div>
+  <figure>
+    <img src="/assets/portfolio/barrowlight-surfaces.png" alt="An encounter with fire spreading over oil and lightning running through water" loading="lazy">
+    <figcaption>Fire over oil, lightning through water.</figcaption>
+  </figure>
+</section>
+
+<div class="gallery">
+  <figure><img src="/assets/portfolio/barrowlight-talents.png" alt="The talent map with affinity branches and a fireball tooltip showing damage, cost and cooldown" loading="lazy"><figcaption>The talent map.</figcaption></figure>
+  <figure><img src="/assets/portfolio/barrowlight-gameplay.webp" alt="Barrowlight gameplay in a dungeon room" loading="lazy"></figure>
+</div>
+</main>
+
+<footer class="foot">
+  <span>Arya Singh, 2026</span>
+  <a href="mailto:arya_singh@outlook.com">arya_singh@outlook.com</a>
+  <a href="https://github.com/AryaDSingh">GitHub</a>
+  <a href="https://www.linkedin.com/in/arya-singh-296b081bb/">LinkedIn</a>
+</footer>
+
+</div>
+<script>
+{
+  const floors = [
+    [4, 'Ruined Sanctum', 4], [2, 'Barracks', 13], [5, 'Ruined Sanctum', 23], [8, 'Crypts', 66], [12, 'Deep Crypts', 27],
+    [22, 'Drowned Cathedral', 29], [28, 'Forge Halls', 26], [33, 'Overgrown Cloister', 13], [40, 'Frozen Barrows', 4]
+  ];
+  const img = document.getElementById('floor-image'), cap = document.getElementById('floor-caption');
+  let i = 0;
+  const show = (d) => {
+    i = (i + d + floors.length) % floors.length;
+    const [f, name, seed] = floors[i];
+    img.src = `/assets/portfolio/barrowlight-floors/floor-${f}-seed-${seed}.svg`;
+    img.alt = `Barrowlight floor ${f}, ${name}, seed ${seed}: a generated map`;
+    cap.textContent = `Floor ${f}, ${name}, seed ${seed}` + (f === 5 ? ' (a boss floor)' : f === 8 ? ' (a held bridge and an ambush)' : '');
+  };
+  document.getElementById('floor-prev').addEventListener('click', () => show(-1));
+  document.getElementById('floor-next').addEventListener('click', () => show(1));
+}
+{
+  // The generator's own trace of one floor, drawn by dungeon_viewer --steps.
+  const steps = [
+    'A floor starts as a 3 by 3 grid of cells, each 21 by 13 tiles.',
+    'A cell or two may be solid rock, so the floor can be an L, a U or a ring, but never cut in two.',
+    'A pair of neighbouring cells may merge into one big room.',
+    'A random spanning tree joins every room, so the floor is always one connected space.',
+    'Most remaining joins open too (dotted), so there are several routes.',
+    'Each room is stamped in: a hand-made module, mirrored at random, or one generated to fit.',
+    'Doorways are cut where each join was placed (red), often off the middle of the edge.',
+    'Furniture goes in as whole arrangements, kept only if nothing is cut off.',
+    'Last, the encounters: here a Gauntlet ambush, a held Rift Crossing and a sealed vault.'
+  ];
+  const img = document.getElementById('step-image'), cap = document.getElementById('step-caption'), play = document.getElementById('step-play');
+  let i = 0, timer = null;
+  const show = (n) => {
+    i = (n + steps.length) % steps.length;
+    img.src = `/assets/portfolio/barrowlight-steps/step-${i + 1}.svg`;
+    img.alt = `Generation step ${i + 1} of ${steps.length}`;
+    cap.innerHTML = `<b>${i + 1} / ${steps.length}</b> ${steps[i]}`;
+  };
+  const stop = () => { clearInterval(timer); timer = null; play.textContent = 'Play'; play.setAttribute('aria-pressed', 'false'); };
+  play.addEventListener('click', () => {
+    if (timer) { stop(); return; }
+    if (i === steps.length - 1) show(0);
+    timer = setInterval(() => { if (i === steps.length - 1) stop(); else show(i + 1); }, 1800);
+    play.textContent = 'Pause'; play.setAttribute('aria-pressed', 'true');
+  });
+  document.getElementById('step-prev').addEventListener('click', () => { stop(); show(i - 1); });
+  document.getElementById('step-next').addEventListener('click', () => { stop(); show(i + 1); });
+  steps.forEach((_, n) => { new Image().src = `/assets/portfolio/barrowlight-steps/step-${n + 1}.svg`; });
+}
+</script>
+</body>
+</html>
