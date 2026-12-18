@@ -59,7 +59,7 @@ p { margin: 0 0 1em; }
 }
 .project:last-of-type { border-bottom: 0; }
 .project .shot { display: block; background: #f1efea; }
-.project .shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.project .shot img, .project .shot video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .project h2 { font-size: 1.6rem; margin-bottom: 0.35rem; }
 .project h2 a { text-decoration: none; }
 .credit {

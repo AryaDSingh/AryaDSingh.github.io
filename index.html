@@ -36,7 +36,7 @@
 <h2 class="section-head" id="work">Selected work</h2>
 
 <article class="project">
-  <a class="shot" href="/work/eyewitless/"><img src="/assets/work/eyewitless.jpg" alt="Eyewitless: the Detective meets Arya outside his flower shop" width="1600" height="900"></a>
+  <a class="shot" href="/work/eyewitless/"><video src="/assets/video/loop-eyewitless.mp4" poster="/assets/video/loop-eyewitless.jpg" autoplay muted loop playsinline preload="metadata" width="800" height="450" aria-label="Eyewitless: the Detective meets Arya outside his flower shop"></video></a>
   <div>
     <h2><a href="/work/eyewitless/">Eyewitless</a></h2>
     <p class="credit">Lead developer, and the voice of Jason the pigeon · team of 5 · Godot 4 · Oct to Dec 2026</p>
@@ -50,7 +50,7 @@
 </article>
 
 <article class="project">
-  <a class="shot" href="/work/bc-roots/"><img src="/assets/work/bc-roots-drive.jpg" alt="Driver's view in BC Roots, with the beaver coach warning of a stop sign ahead" width="1600" height="900"></a>
+  <a class="shot" href="/work/bc-roots/"><video src="/assets/video/loop-bc-roots.mp4" poster="/assets/video/loop-bc-roots.jpg" autoplay muted loop playsinline preload="metadata" width="800" height="450" aria-label="Driver's view in BC Roots, with the beaver coach warning of a stop sign ahead"></video></a>
   <div>
     <h2><a href="/work/bc-roots/">BC Roots: driving practice</a></h2>
     <p class="credit">Lead developer · team of 6 · Unity 6, runs in a phone browser · Sep to Dec 2026</p>
@@ -64,7 +64,7 @@
 </article>
 
 <article class="project">
-  <a class="shot" href="/work/painted-world/"><img src="/assets/work/painted-world.jpg" alt="A walled capital city with fields around it, generated in the painted world" width="1280" height="720"></a>
+  <a class="shot" href="/work/painted-world/"><video src="/assets/video/loop-painted-world.mp4" poster="/assets/video/loop-painted-world.jpg" autoplay muted loop playsinline preload="metadata" width="800" height="450" aria-label="A walled capital city with fields around it, generated in the painted world"></video></a>
   <div>
     <h2><a href="/work/painted-world/">A painted world, generated</a></h2>
     <p class="credit">Solo · Godot 4.7, GDScript and shaders · in progress since Dec 2026</p>
@@ -176,6 +176,7 @@
   <p>I've played games since before I could hold a controller. My first memory of them is sitting on my dad's lap watching him play World of Warcraft, which is still one of my favourites. Since then it's been Path of Exile, Morrowind, League of Legends, Dota, Tales of Maj'Eyal, inFAMOUS, Spartan: Total Warrior, SmackDown vs. Raw, Starhawk and a lot of visual novels. I like all games.</p>
   <p>I think video games are the most advanced form of artistic expression we have so far, because the player has a hand in them. What the authors imagined and what the player brings from their own life meet in the playing, and everyone comes away with something a little different. I wrote <a href="/files/writing/morrowind-worldbuilding-as-system.pdf">an essay</a> on how Morrowind does this, letting its story come out of its factions, reputation and quests that leave you to work things out.</p>
   <p>On team projects I usually set things up so the artists and writers could change the game themselves instead of waiting on me. I also like being the one who talks to the client: on BC Roots I ran our client meetings, kept everyone agreed on what we were building, and showed the game to visitors at demo day.</p>
+  <p>The tools I use most are Godot with GDScript and shaders, Unity with C#, Unreal with C++ and Blueprints, C++17 with SFML, Python, TypeScript and Git.</p>
   <p>I'm looking for technical design or gameplay programming work. The quickest way to reach me is <a href="mailto:arya_singh@outlook.com">arya_singh@outlook.com</a>.</p>
 </section>
 </main>
@@ -188,5 +189,8 @@
 </footer>
 
 </div>
+<script>
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+</script>
 </body>
 </html>
