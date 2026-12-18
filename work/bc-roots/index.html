@@ -65,7 +65,7 @@
   <div>
     <h2>The phone as a window</h2>
     <p>The road test is mostly about looking: checking mirrors, scanning crossings, spotting the child behind the parked truck. A headset would make that natural, but our users didn't have one. Instead you hold the phone up and turn it, and the view inside the car turns with you, as if the phone were a window into the driver's seat. At a stop sign the game checks that you really looked: the view has to turn at least 20 degrees each way before the beaver praises the look.</p>
-    <p>A small JavaScript plugin reads the phone's orientation and feeds it to Unity as head movement, relative to how you held the phone at the start. The rear-view and side mirrors are real cameras rendering into the car, so they show the actual traffic behind you. On phones the three mirror cameras take turns, one per frame, to keep the frame rate up.</p>
+    <p>I built the whole game in Unity. I wrote a small JavaScript plugin that reads the phone's orientation and feeds it to Unity as head movement, relative to how you held the phone at the start. I made the rear-view and side mirrors real cameras rendering into the car, so they show the actual traffic behind you. On phones I have the three mirror cameras take turns, one per frame, to keep the frame rate up.</p>
     <p class="code"><a href="https://github.com/simonf-hub/DrivingSimulation_VR/blob/unity-port/Assets/DrivingPractice/Plugins/WebGL/DeviceTilt.jslib">DeviceTilt.jslib</a> · <a href="https://github.com/simonf-hub/DrivingSimulation_VR/blob/unity-port/Assets/DrivingPractice/DrivingPractice.SideMirrors.cs">DrivingPractice.SideMirrors.cs</a></p>
   </div>
   <figure>
@@ -78,13 +78,13 @@
   <div>
     <h2>One build, every device</h2>
     <p>We tested both ways of looking around with 14 people, each driving both and rating both, so we could compare the two within each person. 8 of them found hazards easier to spot by turning the phone and only 2 by swiping, and turning was rated more engaging (3.8 against 3.3 out of 5). With 14 people, engagement was the only difference that held up in a signed-rank test, so we treated the rest as a direction rather than a result. But swiping was a little easier, and a few people said the tablet got heavy to hold up. So turning is the default, swiping is one tap away on the ready card, and the choice is saved. On a computer you drag with the mouse.</p>
-    <p>Getting motion to work on real phones took most of the effort:</p>
+    <p>Getting motion to work on real phones took most of my effort:</p>
     <ul>
       <li>iPhone Safari only sends motion data after the player allows it, and the request has to come from a tap, so the first tap anywhere asks once.</li>
-      <li>Phone browsers withhold motion data from pages inside a frame, which is how itch.io shows games. We found that out when turning the phone did nothing on the itch.io page. Now a Tap to play screen opens the game in its own tab, with a Play here option that uses swipe.</li>
+      <li>Phone browsers withhold motion data from pages inside a frame, which is how itch.io shows games. I found that out when turning the phone did nothing on the itch.io page, so I added a Tap to play screen that opens the game in its own tab, with a Play here option that uses swipe.</li>
       <li>If no motion data arrives within about four seconds, the beaver tells you once to swipe instead, and swiping takes over.</li>
       <li>The picker works with the phone upright. Driving waits, with the drive, the beaver and the test clock all paused, until you turn the phone sideways.</li>
-      <li>Browsers fake a mouse click after every tap, and the input code ignores those so a pedal tap can't count twice.</li>
+      <li>Browsers fake a mouse click after every tap, and I made the input code ignore those so a pedal tap can't count twice.</li>
     </ul>
     <p class="code"><a href="https://github.com/simonf-hub/DrivingSimulation_VR/blob/unity-port/Assets/DrivingPractice/MobileDrivingControls.cs">MobileDrivingControls.cs</a> · <a href="https://github.com/simonf-hub/DrivingSimulation_VR/blob/unity-port/Assets/DrivingPractice/WebScreen.cs">WebScreen.cs</a></p>
   </div>
@@ -98,7 +98,7 @@
   <div>
     <h2>The beaver in the passenger seat</h2>
     <p>The first prototype's mascot sat beside the checklist and didn't connect to the task. In the car it has a job. A practice drive needs someone to tell you what you did wrong at the moment you did it, and a friendly beaver in the passenger seat can correct you in a way a text box can't. It nods when it speaks and shakes its head when you make a mistake. It also wears a lap belt, because the client asked.</p>
-    <p>We couldn't settle whether pausing the drive to teach helps or gets in the way, and learners differ, so the beaver has three coaching styles. Step by step pauses the drive on a card at each teaching moment. Talk me through it keeps driving and talks in a speech bubble. Voice only shows no text while you drive and lists everything it said on the results card. In the final test it stays quiet except to tell you when you've failed.</p>
+    <p>We couldn't settle whether pausing the drive to teach helps or gets in the way, and learners differ, so I gave the beaver three coaching styles. Step by step pauses the drive on a card at each teaching moment. Talk me through it keeps driving and talks in a speech bubble. Voice only shows no text while you drive and lists everything it said on the results card. In the final test it stays quiet except to tell you when you've failed.</p>
     <p>Before the third user test we set a target: 80% of drivers should be able to read the beaver's instructions clearly. Only 29% could with swiping and 36% with turning the phone, and the beaver's guidance ranked last among what helped. People understood the lines once they read them. They just couldn't read the bottom of the screen while watching the road. So all 67 lines were recorded as audio, each with a two-to-five word caption above the speedometer, where the driver is already looking.</p>
     <p class="code"><a href="https://github.com/simonf-hub/DrivingSimulation_VR/blob/unity-port/Assets/DrivingPractice/BeaverCoach.cs">BeaverCoach.cs</a> · <a href="https://github.com/simonf-hub/DrivingSimulation_VR/blob/unity-port/Assets/DrivingPractice/Resources/Data/beaver_lines.json">beaver_lines.json</a></p>
   </div>
@@ -111,7 +111,7 @@
 <section class="system flip">
   <div>
     <h2>Rules as data</h2>
-    <p>The scenarios were first built as a quick web prototype and tested there. When we moved to Unity, we kept that prototype's rules, distances and timings exactly and only redesigned the art and interface. Every number lives in one JSON file: where the stop line is, when the hidden pedestrian steps out, how fast the ambulance closes in. Changing a scenario means editing the file, not the code.</p>
+    <p>The scenarios were first built as a quick web prototype and tested there. When I rebuilt them in Unity, I kept that prototype's rules, distances and timings exactly and only redesigned the art and interface. I put every number in one JSON file: where the stop line is, when the hidden pedestrian steps out, how fast the ambulance closes in. Changing a scenario means editing the file, not the code.</p>
     <p>You only control speed. There are four speeds (0, 30, 50 and 80 km/h) and two pedals, and the car steers itself along its lane. Tapping Slower again while the car is still slowing counts as being rear-ended by the car behind. The drive advances in fixed 0.02 second steps, so on a slow phone a dropped frame can't carry the car past a stop line between checks.</p>
     <p>The final test picks five of the eight scenarios at random and joins them into one continuous road. While you drive one, the next scene loads, gets moved to the end of the current road and takes over when you cross into it, along with the car's speed, view and sounds. The test has a 15-minute limit, but no clock on screen, since a countdown adds pressure without teaching anything. The results list every scenario with a first-try pass or the mistakes made, in plain words like "Braking suddenly", each with a link to the matching ICBC page.</p>
     <p class="code"><a href="https://github.com/simonf-hub/DrivingSimulation_VR/blob/unity-port/Assets/DrivingPractice/Resources/Data/scenario_spec.json">scenario_spec.json</a> · <a href="https://github.com/simonf-hub/DrivingSimulation_VR/blob/unity-port/Assets/DrivingPractice/ScenarioLauncher.cs">ScenarioLauncher.cs</a></p>
